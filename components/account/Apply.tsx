@@ -193,7 +193,7 @@ const ApplicationForm = ({ regions, setApplication }) => {
 				<input
 					{...register('webpage', {
 						required: true,
-						pattern: /^(?:(ftp|http|https):\/\/)?(?:[\w-]+\.)+[a-z]{2,6}$/s,
+						pattern: /^(?:(ftp|http|https):\/\/)?(?:[\w-]+\.)+[a-z]{2,6}$/,
 					})}
 					className={errors.webpage && s.error}
 					placeholder={`${text.webpage}...`}

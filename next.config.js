@@ -1,22 +1,24 @@
 const webpack = require('webpack');
+
+// Absolute paths in `prependData`/`loadPaths` so the prepended imports resolve
+// under both the legacy Sass API (Next 14) and the modern one (Next 16 / sass-loader 16).
 const sassOptions = {
-	includePaths: ['./components', './pages'],
+	includePaths: [__dirname],
+	loadPaths: [__dirname],
+	// Dart Sass warns about every `@import` and global built-in (both deprecated in
+	// 3.0). The styles still use them everywhere (also via `prependData`), so keep
+	// the build output readable until they are migrated.
+	silenceDeprecations: ['import', 'global-builtin'],
 	prependData: `
     @use "sass:math";
-    @import "./styles/mediaqueries"; 
-    @import "./styles/fonts";
+    @import "styles/mediaqueries";
+    @import "styles/fonts";
   `,
 };
 
 const nextOptions = {
 	typescript: {
 		ignoreBuildErrors: true,
-	},
-	eslint: {
-		ignoreDuringBuilds: true,
-	},
-	devIndicators: {
-		buildActivity: false,
 	},
 	experimental: {
 		scrollRestoration: true,

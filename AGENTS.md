@@ -1,14 +1,14 @@
 # AGENTS.md
 
-Konstnärscentrum website (Swedish). Next.js **Pages Router** (not App Router) + React 18 + TypeScript (non-strict) + Sass + pnpm. CMS is DatoCMS. Deployed on Vercel.
+Konstnärscentrum website (Swedish). Next.js 16 **Pages Router** (not App Router) + React 18 + TypeScript (non-strict) + Sass + pnpm. CMS is DatoCMS. Deployed on Vercel.
 
 ## Commands
 
-- `pnpm dev` — `next dev` + barrel watcher (`components/index.ts` regenerated on component changes) + `graphql-codegen --watch` (regenerates on `.gql` changes)
+- `pnpm dev` — `next dev --webpack` + barrel watcher (`components/index.ts` regenerated on component changes) + `graphql-codegen --watch` (regenerates on `.gql` changes)
 - `pnpm dev:test` — dev server against the **dev** DatoCMS environment (`DATOCMS_ENVIRONMENT=dev`) + mailing for email previews
 - `pnpm dev:emails` — email template previews (separate Next app in `.mailing/`)
-- `pnpm build` — runs `prebuild` (regenerates `regions.json` from DatoCMS) then `next build` then `next-sitemap`
-- `pnpm lint` — `next lint` (eslint, `next/core-web-vitals`)
+- `pnpm build` — runs `prebuild` (regenerates `regions.json` from DatoCMS) then `next build --webpack` then `next-sitemap`
+- `pnpm lint` — `eslint` directly (eslint 8 + `next/core-web-vitals`; `next lint` was removed in Next 16)
 - `pnpm codegen` — graphql-codegen (only needed if you edit `graphql/*.gql`)
 - `npx tsc --noEmit` — the only real typecheck
 
@@ -20,7 +20,15 @@ Konstnärscentrum website (Swedish). Next.js **Pages Router** (not App Router) +
 
 ## Build does NOT typecheck or lint
 
-`next.config.js` sets `typescript.ignoreBuildErrors` and `eslint.ignoreDuringBuilds` to `true`. A green production build proves nothing about type/lint errors — run `npx tsc --noEmit` and `pnpm lint` yourself after changes.
+`next.config.js` sets `typescript.ignoreBuildErrors` to `true`, and Next 16 no longer lints during `next build` at all. A green production build proves nothing about type/lint errors — run `npx tsc --noEmit` and `pnpm lint` yourself after changes. (`tsc` currently reports ~65 pre-existing errors; that is the baseline, not a regression.)
+
+## Next.js 16 toolchain
+
+- **Webpack is forced on purpose.** `next.config.js` has a `webpack` block (`.gql` via `graphql-tag/loader`, `.svg` via `@svgr/webpack`) and Next 16 exits if a webpack config is present without an explicit bundler flag. Hence `--webpack` on dev and build. Don't add the flag-less `next dev`/`next build` back unless the loaders are first ported to `turbopack.rules`.
+- **`proxy.js`, not `middleware.js`.** Next 16 renamed the convention (Node.js runtime). It re-exports next-auth's `withAuth({})`; Next can only detect a function export declared in the file itself, so a bare `export { default } from 'next-auth/middleware'` fails the build.
+- **React stays on 18.** `next@16` still supports it (peer `^18.2.0 || ^19`), but prints a deprecation warning — Next 17 will require React 19.
+- **Sass uses the modern API** (sass-loader 16). `prependData` still works, but its imports need `loadPaths`/`includePaths` pointing at the project root (they were `./styles/...` and only resolved through the old implicit `cwd` include path). Deprecations for `@import` and global built-ins are silenced in `next.config.js`; the styles themselves are still legacy Sass.
+- `next-env.d.ts` and the `nextjs-agent-rules` block at the bottom of this file are written by Next — keep them committed.
 
 ## Multi-region routing
 
@@ -33,7 +41,7 @@ One site, six regions: `riks` (global), `nord`, `vast`, `mitt`, `ost`, `syd` (se
 ## Conventions
 
 - Absolute imports everywhere: `import x from '/lib/...'`, `'/components'`, `'/graphql'` work via tsconfig `paths` + package.json `exports`.
-- Pages are co-located `*.tsx` + `*.module.scss`. Global styles: `styles/index.scss` imported once in `pages/_app.tsx`; `mediaqueries` and `fonts` are auto-imported into every SCSS file (via `prependData` in `next.config.js`).
+- Pages are co-located `*.tsx` + `*.module.scss`. Global styles: `styles/index.scss` imported once in `pages/_app.tsx`; `mediaqueries` and `fonts` are auto-imported into every SCSS file (via `prependData` + `loadPaths` in `next.config.js`).
 - ISR: `REVALIDATE_TIME=3600` in env; every page returns `revalidate` via `withGlobalProps`.
 - `lib/web-paths.ts` maps DatoCMS models to revalidate + web-preview paths. Add new content types here too, and verify with `pnpm run test:webpaths`.
 
@@ -51,4 +59,14 @@ Read `TESTING.md` before touching anything in `lib/fortnox/`, `pages/api/fortnox
 
 ## Auth
 
-next-auth (v4) for member accounts at `/konstnar/konto` (`middleware.js` protects it). Auth/param logic lives in `lib/auth/` (`validate.ts` holds Swedish-language password/email rules). There is no CI; deploy happens via Vercel + `vercel.json` crons.
+next-auth (v4) for member accounts at `/konstnar/konto` (`proxy.js` protects it). Auth/param logic lives in `lib/auth/` (`validate.ts` holds Swedish-language password/email rules). There is no CI; deploy happens via Vercel + `vercel.json` crons.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
