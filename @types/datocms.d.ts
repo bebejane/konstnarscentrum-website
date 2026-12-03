@@ -816,7 +816,7 @@ enum ConsultantModelOrderBy {
   updatedAt_DESC = 'updatedAt_DESC'
 }
 
-/** Record of type Konstkonsulter (consultant) */
+/** Record of type Konsultsamordnare (consultant) */
 type ConsultantRecord = RecordInterface & {
   __typename?: 'ConsultantRecord';
   _createdAt: Scalars['DateTime'];
@@ -843,7 +843,7 @@ type ConsultantRecord = RecordInterface & {
 };
 
 
-/** Record of type Konstkonsulter (consultant) */
+/** Record of type Konsultsamordnare (consultant) */
 type ConsultantRecord_seoMetaTagsArgs = {
   locale?: InputMaybe<SiteLocale>;
 };
