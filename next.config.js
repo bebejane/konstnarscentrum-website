@@ -23,6 +23,7 @@ const nextOptions = {
 	experimental: {
 		scrollRestoration: true,
 	},
+	devIndicators: false,
 	webpack: (config, ctx) => {
 		config.module.rules.push({
 			test: /\.(graphql|gql)$/,
@@ -38,7 +39,7 @@ const nextOptions = {
 		config.plugins.push(
 			new webpack.DefinePlugin({
 				__DEV__: process.env.NODE_ENV === 'development',
-			})
+			}),
 		);
 		return config;
 	},

@@ -20,6 +20,7 @@ export default function MembersExportOutlet({ ctx }: PropTypes) {
 				id: ctx.currentRole?.id,
 				name: ctx.currentRole?.attributes?.name,
 			});
+
 			if (!region) throw new Error('Region not found for role: ' + ctx.currentRole.attributes.name);
 
 			const res = await fetch('/api/members/export', {

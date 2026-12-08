@@ -141,7 +141,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	if (!isAuthorized(req)) return res.status(401).json({ error: 'Access denied' });
 
 	const roleName = (req.method === 'POST' ? req.body?.role : req.query?.role) as string;
-	const region = findRegionByRole(roleName);
+	const region = regions.find((r) => r.slug === roleName);
+
 	if (!region) return res.status(400).json({ error: `Okänd region för rollen "${roleName}"` });
 
 	try {
