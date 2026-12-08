@@ -82,15 +82,6 @@ export default function PluginBootstrap() {
 			},
 			itemCollectionOutlets(itemType, ctx) {
 				if (itemType.attributes.api_key !== 'member') return [];
-				// Only regions with the Fortnox integration enabled (currently Öst)
-				// get the export outlet.
-				if (
-					!isFortnoxRoleEnabled({
-						id: ctx.currentRole?.id,
-						name: ctx.currentRole?.attributes?.name,
-					})
-				)
-					return [];
 
 				return [
 					{
