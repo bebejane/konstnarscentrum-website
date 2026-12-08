@@ -3,10 +3,23 @@ import { RenderItemCollectionOutletCtx } from 'datocms-plugin-sdk';
 import { Button, Canvas, Spinner } from 'datocms-react-ui';
 import { useState } from 'react';
 import { basicAuthHeader, downloadBlob, filenameFromDisposition, isDev } from '../utils';
-import { regionFromRole } from '../utils/regions';
+import regions from '/regions.json';
 
 export type PropTypes = {
 	ctx: RenderItemCollectionOutletCtx;
+};
+
+export const exportRegionFromRole = ({ id, name }: { id?: string; name?: string }) => {
+	const roleId = String(id ?? '');
+
+	if (roleId) {
+		const byRoleId = regions.find((region) => String(region.roleId) === roleId);
+		if (byRoleId) return byRoleId;
+	}
+
+	if ((name ?? '').trim().toLowerCase() === 'admin') return regions.find((region) => region.global); // Default to Öst for admin role
+
+	return undefined;
 };
 
 export default function MembersExportOutlet({ ctx }: PropTypes) {
@@ -16,7 +29,7 @@ export default function MembersExportOutlet({ ctx }: PropTypes) {
 		setExporting(true);
 
 		try {
-			const region = regionFromRole({
+			const region = exportRegionFromRole({
 				id: ctx.currentRole?.id,
 				name: ctx.currentRole?.attributes?.name,
 			});

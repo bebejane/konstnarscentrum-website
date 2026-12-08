@@ -19,6 +19,7 @@ export type RoleRef = {
  */
 export const regionFromRole = ({ id, name }: RoleRef) => {
 	const roleId = String(id ?? '');
+
 	if (roleId) {
 		const byRoleId = regions.find((region) => String(region.roleId) === roleId);
 		if (byRoleId) return byRoleId;
