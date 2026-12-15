@@ -11,6 +11,8 @@ import { recordToSlug } from '/lib/utils';
 import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { RevealText, Loader, ErrorModal } from '/components';
+import { isFortnoxEnabled } from '/lib/fortnox';
+import regions from '@/regions.json';
 
 export type Props = {
 	csrfToken: string;
@@ -33,6 +35,7 @@ export default function Account({ member: memberFromProps, memberCategories }: P
 		postalCode,
 		city,
 		yearOfBirth,
+		ssn,
 		webpage,
 		instagram,
 		memberCategory,
@@ -57,6 +60,7 @@ export default function Account({ member: memberFromProps, memberCategories }: P
 			postalCode,
 			city,
 			yearOfBirth,
+			ssn,
 			webpage,
 			instagram,
 			active,
@@ -65,6 +69,9 @@ export default function Account({ member: memberFromProps, memberCategories }: P
 			fortnoxCustomerNumber,
 		},
 	});
+
+	const region = regions.find(({ id }) => id === member.region.id);
+	const isSSNRequired = isFortnoxEnabled(region?.slug || '');
 
 	const onSubmit = async (form) => {
 		setSaving(true);
@@ -164,6 +171,35 @@ export default function Account({ member: memberFromProps, memberCategories }: P
 						{...register('yearOfBirth', { required: false })}
 					/>
 					<ErrorMessage id='yearOfBirth' errors={errors} />
+					{isSSNRequired && (
+						<>
+							<label htmlFor='ssn'>Personnummer</label>
+							<input
+								id='ssn'
+								name='ssn'
+								type='text'
+								{...register('ssn', {
+									required: 'Personnummer saknas',
+									pattern: {
+										value: /^(\d{2})?(\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[-+]?\d{4}$/,
+										message: 'Personnummer måste vara i formatet ÅÅMMDD-XXXX',
+									},
+								})}
+							/>
+							<ErrorMessage id='ssn' errors={errors} />
+						</>
+					)}
+					<label htmlFor='yearOfBirth'>Personnummer</label>
+					<input
+						id='ssn'
+						name='ssn'
+						type='text'
+						{...register('ssn', {
+							required: false,
+							pattern: /^(\d{2})?(\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[-+]?\d{4}$/,
+						})}
+					/>
+					<ErrorMessage id='ssn' errors={errors} />
 					<label htmlFor='bio'>Bio</label>
 					<textarea
 						id='bio'

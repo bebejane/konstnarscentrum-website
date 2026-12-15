@@ -298,6 +298,7 @@ fragment MemberFragment on MemberRecord {
 	bio(markdown: false)
 	yearOfBirth
 	birthPlace
+	ssn
 	city
 	webpage
 	instagram
