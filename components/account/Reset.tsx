@@ -128,11 +128,18 @@ const UpdatePasswordForm = ({ setStatus, token }) => {
 						autoComplete={'new-password'}
 						className={errors.passsord && styles.error}
 					/>
-					<button className={styles.toggle} type='button' onClick={() => setShowPass(!showPass)}>
+					<button
+						className={styles.toggle}
+						type='button'
+						onClick={() => setShowPass(!showPass)}
+						tabIndex={-1}
+					>
 						<img src={`/images/password-${showPass ? 'show' : 'hide'}.png`} />
 					</button>
 				</div>
-				{errors.password2 && <label className={styles.formError}>{errors?.password2.message}</label>}
+				{errors.password2 && (
+					<label className={styles.formError}>{errors?.password2.message}</label>
+				)}
 				<div className={styles.password}>
 					<input
 						type={showPass2 ? 'text' : 'password'}
@@ -141,11 +148,18 @@ const UpdatePasswordForm = ({ setStatus, token }) => {
 						{...register('password2', {
 							required: true,
 							validate: (val: string) =>
-								validatePassword(val) ?? watch('password') !== val ? 'Lösenorden överestämmer ej' : true,
+								(validatePassword(val) ?? watch('password') !== val)
+									? 'Lösenorden överestämmer ej'
+									: true,
 						})}
 						className={errors.password2 && styles.error}
 					/>
-					<button className={styles.toggle} type='button' onClick={() => setShowPass2(!showPass2)}>
+					<button
+						className={styles.toggle}
+						type='button'
+						onClick={() => setShowPass2(!showPass2)}
+						tabIndex={-1}
+					>
 						<img src={`/images/password-${showPass2 ? 'show' : 'hide'}.png`} />
 					</button>
 				</div>
