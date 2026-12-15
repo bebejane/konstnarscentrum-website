@@ -7,6 +7,7 @@ import { useForm } from 'react-hook-form';
 import { FileUpload } from '/components';
 import { isEmail } from '/lib/utils';
 import type { Upload } from '/components/common/FileUpload';
+import { isFortnoxEnabled } from '/lib/fortnox/enabledRegions';
 
 export default function Apply({ regions = [], onSuccess }) {
 	const [application, setApplication] = useState();
@@ -47,6 +48,9 @@ const ApplicationForm = ({ regions, setApplication }) => {
 	const uploadRef = useRef<HTMLInputElement | undefined>();
 	const email = watch('email');
 	const regionId = watch('regionId');
+	const region = regions.find(({ id }) => id === regionId);
+	const uploadTags = region ? [region.slug] : [];
+	const isSSNRequired = isFortnoxEnabled(region?.slug || '');
 
 	const handleUploadDone = (upload: Upload) => {
 		setUpload(upload);
@@ -76,6 +80,7 @@ const ApplicationForm = ({ regions, setApplication }) => {
 		postalCode,
 		birthYear,
 		homeCity,
+		ssn,
 		education,
 		webpage,
 		message,
@@ -92,6 +97,7 @@ const ApplicationForm = ({ regions, setApplication }) => {
 				postalCode,
 				birthYear,
 				homeCity,
+				ssn,
 				education,
 				webpage,
 				message,
@@ -105,12 +111,24 @@ const ApplicationForm = ({ regions, setApplication }) => {
 		}
 	};
 
-	const uploadTags =
-		regionId && regionId !== 'false' ? [regions.find((el) => el.id === regionId).slug] : [];
-
 	return (
 		<>
 			<form className={s.form} onSubmit={handleSubmit(onSubmitApplication)}>
+				{errors.regionId && <label className={s.formError}>Välj en region...</label>}
+				<select
+					{...register('regionId', {
+						required: true,
+						validate: (value: string) => regions.find(({ id }) => value === id) !== undefined,
+					})}
+					className={errors.roledId && s.error}
+				>
+					<option value='false'>Välj region</option>
+					{regions.map((r, i) => (
+						<option key={i} value={r.id}>
+							{r.name}
+						</option>
+					))}
+				</select>
 				{errors.firstName && <label className={s.formError}>Förnamn är obligatoriskt...</label>}
 				<input
 					{...register('firstName', { required: true })}
@@ -156,7 +174,7 @@ const ApplicationForm = ({ regions, setApplication }) => {
 						required: true,
 						validate: (val) => ['man', 'woman', 'non-binary'].includes(val),
 					})}
-					placeholder={`${text.sex}...`}
+					//placeholder={`${text.sex}...`}
 					className={errors.sex && s.error}
 				>
 					<option value='-1'>Välj kön</option>
@@ -185,6 +203,19 @@ const ApplicationForm = ({ regions, setApplication }) => {
 					className={errors.homeCity && s.error}
 					placeholder={`${text.homeCity}...`}
 				/>
+				{isSSNRequired && (
+					<>
+						{errors.ssn && <label className={s.formError}>Personnummer är obligatoriskt...</label>}
+						<input
+							{...register('ssn', {
+								required: true,
+								pattern: /^(\d{2})?(\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[-+]?\d{4}$/,
+							})}
+							className={errors.ssn && s.error}
+							placeholder={`${text.ssn}...`}
+						/>
+					</>
+				)}
 				{errors.webpage && (
 					<label className={s.formError}>
 						Websida är ogiltig. Använd format &quot;https://www.exempel.se...&quot;
@@ -212,21 +243,6 @@ const ApplicationForm = ({ regions, setApplication }) => {
 					className={errors.message && s.error}
 					placeholder={`${text.message}...`}
 				/>
-				{errors.regionId && <label className={s.formError}>Välj en region...</label>}
-				<select
-					{...register('regionId', {
-						required: true,
-						validate: (value: string) => regions.find(({ id }) => value === id) !== undefined,
-					})}
-					className={errors.roledId && s.error}
-				>
-					<option value='false'>Välj region</option>
-					{regions.map((r, i) => (
-						<option key={i} value={r.id}>
-							{r.name}
-						</option>
-					))}
-				</select>
 
 				{uploadError && <div className={s.formError}>{uploadError.message}</div>}
 				<button

@@ -15,6 +15,7 @@
 	"lastName": "Efternamn",
 	"homeCity": "Bostadsort",
 	"birthYear": "Födelseår",
+	"ssn": "Personnummer",
 	"sex": "Kön",
 	"region": "Region",
 	"education": "Konstnärlig utbildning",

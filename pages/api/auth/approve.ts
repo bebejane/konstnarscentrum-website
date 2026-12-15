@@ -72,6 +72,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		});
 
 		const application = await roleClient.items.find(id);
+
 		if (!application) throw 'Ogiltig ansökan';
 		let member = (
 			await roleClient.items.list({
@@ -93,18 +94,22 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 					.length > 0;
 				i++
 			) {
-				slug = slugify(`${application.first_name} ${application.last_name}`, {
-					lower: true,
-					trim: true,
-					strict: true,
-				});
+				slug = slugify(
+					`${application.first_name} ${application.last_name}${i > 0 ? `-${i + 1}` : ''}`,
+					{
+						lower: true,
+						trim: true,
+						strict: true,
+					},
+				);
 			}
-
+			console.log('create member');
 			member = await roleClient.items.create({
 				item_type: { type: 'item_type', id: memberModelId },
 				first_name: application.first_name,
 				last_name: application.last_name,
 				full_name: `${application.first_name} ${application.last_name}`,
+				ssn: application.ssn,
 				region: region.id,
 				slug,
 				email: application.email,
