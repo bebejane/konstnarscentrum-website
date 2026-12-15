@@ -2,7 +2,6 @@ import s from './index.module.scss';
 import withGlobalProps from '/lib/withGlobalProps';
 import { GetStaticProps } from 'next';
 import { apiQuery } from 'dato-nextjs-utils/api';
-//import { useApiQuery } from "dato-nextjs-utils/hooks";
 import useApiQuery from '/lib/hooks/useApiQuery';
 import {
 	AllPresentMemberNewsDocument,
