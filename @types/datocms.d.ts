@@ -150,6 +150,7 @@ type ApplicationModelFilter = {
   lastName?: InputMaybe<StringFilter>;
   message?: InputMaybe<TextFilter>;
   pdf?: InputMaybe<FileFilter>;
+  personnummer?: InputMaybe<StringFilter>;
   phone?: InputMaybe<StringFilter>;
   postalCode?: InputMaybe<StringFilter>;
   region?: InputMaybe<LinkFilter>;
@@ -193,6 +194,8 @@ enum ApplicationModelOrderBy {
   id_DESC = 'id_DESC',
   lastName_ASC = 'lastName_ASC',
   lastName_DESC = 'lastName_DESC',
+  personnummer_ASC = 'personnummer_ASC',
+  personnummer_DESC = 'personnummer_DESC',
   phone_ASC = 'phone_ASC',
   phone_DESC = 'phone_DESC',
   postalCode_ASC = 'postalCode_ASC',
@@ -234,6 +237,7 @@ type ApplicationRecord = RecordInterface & {
   lastName: Scalars['String'];
   message?: Maybe<Scalars['String']>;
   pdf?: Maybe<FileField>;
+  personnummer?: Maybe<Scalars['String']>;
   phone?: Maybe<Scalars['String']>;
   postalCode?: Maybe<Scalars['String']>;
   region: RegionRecord;
@@ -3900,6 +3904,7 @@ type MemberModelFilter = {
   resettoken?: InputMaybe<StringFilter>;
   showContact?: InputMaybe<BooleanFilter>;
   slug?: InputMaybe<SlugFilter>;
+  ssn?: InputMaybe<StringFilter>;
   updatedAt?: InputMaybe<UpdatedAtFilter>;
   webpage?: InputMaybe<StringFilter>;
   yearOfBirth?: InputMaybe<StringFilter>;
@@ -3954,6 +3959,8 @@ enum MemberModelOrderBy {
   resettoken_DESC = 'resettoken_DESC',
   showContact_ASC = 'showContact_ASC',
   showContact_DESC = 'showContact_DESC',
+  ssn_ASC = 'ssn_ASC',
+  ssn_DESC = 'ssn_DESC',
   updatedAt_ASC = 'updatedAt_ASC',
   updatedAt_DESC = 'updatedAt_DESC',
   webpage_ASC = 'webpage_ASC',
@@ -4194,6 +4201,7 @@ type MemberRecord = RecordInterface & {
   resettoken?: Maybe<Scalars['String']>;
   showContact?: Maybe<Scalars['BooleanType']>;
   slug: Scalars['String'];
+  ssn?: Maybe<Scalars['String']>;
   updatedAt: Scalars['DateTime'];
   webpage?: Maybe<Scalars['String']>;
   yearOfBirth?: Maybe<Scalars['String']>;
