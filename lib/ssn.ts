@@ -10,6 +10,9 @@ export const SSN_PATTERN_SOURCE = '^\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])-
 
 export const SSN_FORMAT_ERROR = 'Personnummer måste vara i formatet ÅÅMMDD-XXXX';
 
+export const SSN_TOOLTIP_TEXT =
+	'Om du vill få e-postfakturor direkt till din bank, behöver du fylla i ditt personnummer nedan. Du behöver också aktivera tjänsten e-faktura hos din bank och söka på "Konstnärscentrum Öst".';
+
 /**
  * Normalise a stored SSN to `YYMMDD-XXXX`. Accepts 10-digit or 12-digit forms
  * with or without a separator (`YYMMDDXXXX`, `YYMMDD-XXXX`, `YYYYMMDDXXXX`,

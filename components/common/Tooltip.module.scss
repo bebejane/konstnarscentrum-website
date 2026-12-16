@@ -1,0 +1,72 @@
+.tooltip {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	vertical-align: middle;
+
+	.button {
+		all: unset;
+		box-sizing: border-box;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.25em;
+		height: 1.25em;
+		margin: 0;
+		padding: 0;
+		border: 1px solid currentColor;
+		border-radius: 50%;
+		color: var(--beige-dark);
+		font-family: sans-serif;
+		font-size: 0.7em;
+		font-weight: 600;
+		line-height: 1;
+		cursor: help;
+
+		&:hover,
+		&:focus-visible {
+			color: var(--foreground);
+			background-color: var(--beige-light);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--foreground);
+			outline-offset: 2px;
+		}
+	}
+
+	.bubble {
+		position: absolute;
+		bottom: calc(100% + 0.5rem);
+		left: -0.5rem;
+		z-index: 20;
+		width: max-content;
+		max-width: min(18rem, calc(100vw - 3rem));
+		padding: 0.75rem 1rem;
+		border-radius: 2px;
+		background-color: var(--foreground);
+		color: var(--background);
+		font-family: 'Jazz', sans-serif;
+		font-size: 0.8rem;
+		font-weight: normal;
+		line-height: 1.4;
+		letter-spacing: normal;
+		text-align: left;
+		white-space: normal;
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transition: opacity 0.15s ease-in-out;
+	}
+
+	&.right .bubble {
+		left: auto;
+		right: -0.5rem;
+	}
+
+	&:hover .bubble,
+	&:focus-within .bubble {
+		opacity: 1;
+		visibility: visible;
+	}
+}

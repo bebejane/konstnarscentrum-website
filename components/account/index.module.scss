@@ -36,6 +36,24 @@
 
 	}
 
+	.ssnInput {
+		position: relative;
+		width: 100%;
+
+		input {
+			box-sizing: border-box;
+			width: 100%;
+			padding-right: 2.6em;
+		}
+
+		.inputTooltip {
+			position: absolute;
+			top: calc(50% - 0.5em);
+			right: 1em;
+			transform: translateY(-50%);
+		}
+	}
+
 	.formError {
 		margin-top: 0.5rem;
 		margin-bottom: 0.5rem;

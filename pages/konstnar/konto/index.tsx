@@ -12,7 +12,8 @@ import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { RevealText, Loader, ErrorModal } from '/components';
 import { isFortnoxEnabled } from '/lib/fortnox/enabledRegions';
-import { SSN_PATTERN, SSN_FORMAT_ERROR } from '/lib/ssn';
+import { SSN_PATTERN, SSN_FORMAT_ERROR, SSN_TOOLTIP_TEXT } from '/lib/ssn';
+import Tooltip from '/components/common/Tooltip';
 import regions from '/regions.json';
 
 export type Props = {
@@ -174,19 +175,27 @@ export default function Account({ member: memberFromProps, memberCategories }: P
 					<ErrorMessage id='yearOfBirth' errors={errors} />
 					{isSSNRequired && (
 						<>
-							<label htmlFor='ssn'>Personnummer</label>
-							<input
-								id='ssn'
-								name='ssn'
-								type='text'
-								{...register('ssn', {
-									required: false,
-									pattern: {
-										value: SSN_PATTERN,
-										message: SSN_FORMAT_ERROR,
-									},
-								})}
-							/>
+							<div className={s.ssnInput}>
+								<input
+									id='ssn'
+									name='ssn'
+									type='text'
+									aria-label='Personnummer'
+									{...register('ssn', {
+										required: false,
+										pattern: {
+											value: SSN_PATTERN,
+											message: SSN_FORMAT_ERROR,
+										},
+									})}
+								/>
+								<Tooltip
+									text={SSN_TOOLTIP_TEXT}
+									label='Information om personnummer'
+									align='right'
+									className={s.inputTooltip}
+								/>
+							</div>
 							<ErrorMessage id='ssn' errors={errors} />
 						</>
 					)}

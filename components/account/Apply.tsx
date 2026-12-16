@@ -8,7 +8,8 @@ import { FileUpload } from '/components';
 import { isEmail } from '/lib/utils';
 import type { Upload } from '/components/common/FileUpload';
 import { isFortnoxEnabled } from '/lib/fortnox/enabledRegions';
-import { SSN_PATTERN, SSN_FORMAT_ERROR } from '/lib/ssn';
+import { SSN_PATTERN, SSN_FORMAT_ERROR, SSN_TOOLTIP_TEXT } from '/lib/ssn';
+import Tooltip from '/components/common/Tooltip';
 
 export default function Apply({ regions = [], onSuccess }) {
 	const [application, setApplication] = useState();
@@ -208,17 +209,29 @@ const ApplicationForm = ({ regions, setApplication }) => {
 					<>
 						{errors.ssn && (
 							<label className={s.formError}>
-								{errors.ssn.type === 'required' ? 'Personnummer är obligatoriskt...' : SSN_FORMAT_ERROR}
+								{errors.ssn.type === 'required'
+									? 'Personnummer är obligatoriskt...'
+									: SSN_FORMAT_ERROR}
 							</label>
 						)}
-						<input
-							{...register('ssn', {
-								required: 'Personnummer är obligatoriskt...',
-								pattern: { value: SSN_PATTERN, message: SSN_FORMAT_ERROR },
-							})}
-							className={errors.ssn && s.error}
-							placeholder={`${text.ssn}...`}
-						/>
+						<div className={s.ssnInput}>
+							<input
+								id='ssn'
+								aria-label={text.ssn}
+								{...register('ssn', {
+									required: 'Personnummer är obligatoriskt...',
+									pattern: { value: SSN_PATTERN, message: SSN_FORMAT_ERROR },
+								})}
+								className={errors.ssn && s.error}
+								placeholder={`${text.ssn}...`}
+							/>
+							<Tooltip
+								text={SSN_TOOLTIP_TEXT}
+								label='Information om personnummer'
+								align='right'
+								className={s.inputTooltip}
+							/>
+						</div>
 					</>
 				)}
 				{errors.webpage && (
