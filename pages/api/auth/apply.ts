@@ -82,8 +82,6 @@ export default catchErrorsFrom(async (req: NextApiRequest, res: NextApiResponse)
 	try {
 		await client.items.update(application.id, { creator: { type: 'user', id: region.userId } });
 	} catch (err) {
-		console.log(err);
-		console.log(parseDatoError(err));
 		throw parseDatoError(err);
 	}
 

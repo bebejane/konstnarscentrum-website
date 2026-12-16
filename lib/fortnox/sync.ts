@@ -13,6 +13,8 @@ export type MemberItem = {
 	postal_code?: string;
 	city?: string;
 	region?: string;
+	/** Swedish personal identity number in `YYMMDD-XXXX` format (DatoCMS member.ssn). */
+	ssn?: string;
 	active?: boolean;
 	/** Dormant member ("Vilande" in DatoCMS) — never invoiced. */
 	inactive?: boolean;
@@ -79,6 +81,11 @@ export const memberToCustomer = (member: MemberItem): Partial<FortnoxCustomer> =
 		Address1: optionalClearingString(member.address),
 		ZipCode: optionalClearingString(member.postal_code),
 		City: optionalClearingString(member.city),
+		// Fortnox's OrganisationNumber doubles as the personal identity number
+		// for private customers. Only written when the member has one: an empty
+		// ssn must not clear an existing Fortnox value (most legacy customers
+		// carry a 4-digit birth year there).
+		OrganisationNumber: member.ssn?.trim() || undefined,
 		// Store the DatoCMS member id for reverse lookup
 		ExternalReference: member.id,
 	};
@@ -357,6 +364,7 @@ export const webhookEntityToMember = (entity: DatoWebhookEntity): MemberItem => 
 		address: attrs.address,
 		postal_code: attrs.postal_code,
 		city: attrs.city,
+		ssn: attrs.ssn,
 		active: attrs.active,
 		inactive: attrs.inactive,
 		fortnox_customer_number: attrs.fortnox_customer_number,

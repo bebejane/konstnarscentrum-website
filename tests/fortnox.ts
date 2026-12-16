@@ -180,6 +180,19 @@ async function main() {
     "memberToCustomer omits untouched fields (no clear) when undefined",
     memberToCustomer({ id: "Member9", email: "d@example.com" }).Address1 === undefined
   );
+
+  const withSsn = memberToCustomer({ id: "Member10", email: "s@example.com", ssn: "850615-1234" });
+  assert("memberToCustomer maps ssn to OrganisationNumber", withSsn.OrganisationNumber === "850615-1234");
+  const noSsn = memberToCustomer({ id: "Member11", email: "n@example.com" });
+  assert("memberToCustomer omits OrganisationNumber when ssn is missing", noSsn.OrganisationNumber === undefined);
+  assert(
+    "memberToCustomer omits OrganisationNumber when ssn is empty (never API_BLANK)",
+    memberToCustomer({ id: "Member12", email: "e@example.com", ssn: "" }).OrganisationNumber === undefined
+  );
+  assert(
+    "memberToCustomer omits OrganisationNumber when ssn is whitespace (never API_BLANK)",
+    memberToCustomer({ id: "Member13", email: "w@example.com", ssn: "   " }).OrganisationNumber === undefined
+  );
   ok("memberToCustomer runs");
 
   // ---------- sanitizeText ----------
@@ -362,6 +375,7 @@ async function main() {
       address: "Storgatan 1",
       postal_code: "127 61",
       city: "Göteborg",
+      ssn: "850615-1234",
       inactive: false,
       fortnox_customer_number: "10001",
       region: "143685113"
@@ -380,6 +394,7 @@ async function main() {
   assert("webhookEntityToMember address", m.address === "Storgatan 1");
   assert("webhookEntityToMember postal_code", m.postal_code === "127 61");
   assert("webhookEntityToMember city", m.city === "Göteborg");
+  assert("webhookEntityToMember ssn", m.ssn === "850615-1234");
   assert("webhookEntityToMember inactive", m.inactive === false);
   assert(
     "webhookEntityToMember fortnox_customer_number",
@@ -391,6 +406,10 @@ async function main() {
   assert(
     "webhookEntityToMember address flows into the Fortnox customer",
     memberToCustomer(m).Address1 === "Storgatan 1" && memberToCustomer(m).ZipCode === "127 61"
+  );
+  assert(
+    "webhookEntityToMember ssn flows into OrganisationNumber",
+    memberToCustomer(m).OrganisationNumber === "850615-1234"
   );
 
   const noAttrs = webhookEntityToMember({ id: "Member4", relationships: { region: { data: { id: "143707759" } } } } as any);

@@ -27,6 +27,8 @@ const isAuthorized = (req: NextApiRequest) => {
  * item::create / item::update) pointing at this URL. When a `member` item is
  * created or edited its contact data is mirrored to that member's regional
  * Fortnox customer:
+ * Mirrors name, email, address, postal code, city and ssn (→ Fortnox
+ * OrganisationNumber; only written when the member has an ssn).
  * - member already has a `fortnox_customer_number`          → update that customer
  * - a Fortnox customer with the same email already exists   → link it + update
  * - otherwise (new member)                                  → create the customer and
