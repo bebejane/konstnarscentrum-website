@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { RevealText, Loader, ErrorModal } from '/components';
 import { isFortnoxEnabled } from '/lib/fortnox/enabledRegions';
+import { SSN_PATTERN, SSN_FORMAT_ERROR } from '/lib/ssn';
 import regions from '/regions.json';
 
 export type Props = {
@@ -181,8 +182,8 @@ export default function Account({ member: memberFromProps, memberCategories }: P
 								{...register('ssn', {
 									required: false,
 									pattern: {
-										value: /^(\d{2})?(\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[-+]?\d{4}$/,
-										message: 'Personnummer måste vara i formatet ÅÅMMDD-XXXX',
+										value: SSN_PATTERN,
+										message: SSN_FORMAT_ERROR,
 									},
 								})}
 							/>

@@ -19,6 +19,7 @@
 		"syncfortknox": "tsx --tsconfig ./tsconfig.node.json ./lib/scripts/sync-fortknox-customers.tsx",
 		"importaddress": "tsx --tsconfig ./tsconfig.node.json ./lib/scripts/import-fortnox-addresses.ts",
 		"migratememberfields": "tsx --tsconfig ./tsconfig.node.json ./lib/scripts/migrate-member-fields.tsx",
+		"migratessn": "tsx --tsconfig ./tsconfig.node.json ./lib/scripts/tighten-ssn-validators.tsx",
 		"migrateinvoiceamount": "tsx --tsconfig ./tsconfig.node.json ./lib/scripts/add-region-invoice-amount.tsx",
 		"migrateinvoiceemail": "tsx --tsconfig ./tsconfig.node.json ./lib/scripts/add-region-invoice-email-text.tsx",
 		"test": "tsx --tsconfig ./tsconfig.node.json ./tests/test.ts",

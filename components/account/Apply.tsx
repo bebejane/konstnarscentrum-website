@@ -8,6 +8,7 @@ import { FileUpload } from '/components';
 import { isEmail } from '/lib/utils';
 import type { Upload } from '/components/common/FileUpload';
 import { isFortnoxEnabled } from '/lib/fortnox/enabledRegions';
+import { SSN_PATTERN, SSN_FORMAT_ERROR } from '/lib/ssn';
 
 export default function Apply({ regions = [], onSuccess }) {
 	const [application, setApplication] = useState();
@@ -205,11 +206,15 @@ const ApplicationForm = ({ regions, setApplication }) => {
 				/>
 				{isSSNRequired && (
 					<>
-						{errors.ssn && <label className={s.formError}>Personnummer är obligatoriskt...</label>}
+						{errors.ssn && (
+							<label className={s.formError}>
+								{errors.ssn.type === 'required' ? 'Personnummer är obligatoriskt...' : SSN_FORMAT_ERROR}
+							</label>
+						)}
 						<input
 							{...register('ssn', {
-								required: true,
-								pattern: /^(\d{2})?(\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[-+]?\d{4}$/,
+								required: 'Personnummer är obligatoriskt...',
+								pattern: { value: SSN_PATTERN, message: SSN_FORMAT_ERROR },
 							})}
 							className={errors.ssn && s.error}
 							placeholder={`${text.ssn}...`}

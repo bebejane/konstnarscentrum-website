@@ -29,6 +29,7 @@ import {
 } from "../lib/fortnox/tokenStore";
 import { regionFromRole, isFortnoxRoleEnabled } from "../lib/plugin/utils/regions";
 import { findPluginRegion } from "../lib/fortnox/pluginRegion";
+import { normalizeSsn, SSN_PATTERN } from "../lib/ssn";
 
 // Tests for the Fortnox integration's pure logic (no network / no credentials).
 
@@ -194,6 +195,23 @@ async function main() {
   assert("sanitizeText removes zero-width joiner", sanitizeText("An\u200Dna") === "Anna");
   assert("sanitizeText removes soft hyphen", sanitizeText("An\u00ADna") === "Anna");
   ok("sanitizeText runs");
+
+  // ---------- ssn format / normalisation ----------
+  assert("SSN_PATTERN accepts YYMMDD-XXXX", SSN_PATTERN.test("850615-1234"));
+  assert("SSN_PATTERN rejects 12-digit form", !SSN_PATTERN.test("19850615-1234"));
+  assert("SSN_PATTERN rejects missing hyphen", !SSN_PATTERN.test("8506151234"));
+  assert("SSN_PATTERN rejects plus separator", !SSN_PATTERN.test("850615+1234"));
+  assert("SSN_PATTERN rejects invalid month", !SSN_PATTERN.test("851315-1234"));
+  assert("SSN_PATTERN rejects whitespace", !SSN_PATTERN.test(" 850615-1234"));
+  assert("normalizeSsn keeps YYMMDD-XXXX", normalizeSsn("850615-1234") === "850615-1234");
+  assert("normalizeSsn shortens YYYYMMDDXXXX", normalizeSsn("198506151234") === "850615-1234");
+  assert("normalizeSsn shortens YYYYMMDD-XXXX", normalizeSsn("19850615-1234") === "850615-1234");
+  assert("normalizeSsn formats YYMMDDXXXX", normalizeSsn("8506151234") === "850615-1234");
+  assert("normalizeSsn trims whitespace", normalizeSsn(" 850615-1234 ") === "850615-1234");
+  assert("normalizeSsn rejects garbage", normalizeSsn("abc") === null);
+  assert("normalizeSsn rejects invalid date", normalizeSsn("8513151234") === null);
+  assert("normalizeSsn rejects too many digits", normalizeSsn("12345678901234") === null);
+  ok("normalizeSsn runs");
 
   // ---------- overwrite safeguards ----------
   const memberA = {
