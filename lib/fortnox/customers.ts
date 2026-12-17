@@ -10,6 +10,7 @@ export type FortnoxCustomer = {
   YourReference?: string
   ExternalReference?: string
   OrganisationNumber?: string
+  CountryCode?: string
   [key: string]: any
 }
 

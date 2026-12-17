@@ -146,6 +146,7 @@ async function main() {
   assert("memberToCustomer city", c.City === "Malmö");
   assert("memberToCustomer address to Address1", c.Address1 === "Storgatan 1 (Lgh 1202)");
   assert("memberToCustomer postal code to ZipCode", c.ZipCode === "127 61");
+  assert("memberToCustomer sets country code SE", c.CountryCode === "SE");
   assert("memberToCustomer stores member id in ExternalReference", (c as any).ExternalReference === "Member1");
 
   const noName = memberToCustomer({ id: "Member2", email: "x@example.com" });

@@ -193,9 +193,10 @@ are accepted.
   the returned number is written back to the DatoCMS member. Re-run the same curl
   with the number added to confirm it updates instead of recreating. The customer
   sync mirrors `first_name`/`last_name`, `email`, `address` → `Address1`,
-  `postal_code` → `ZipCode`, `city` → `City` and `ssn` → `OrganisationNumber`
+  `postal_code` → `ZipCode`, `city` → `City`, `ssn` → `OrganisationNumber`
   (the member's personnummer, in `YYMMDD-XXXX` format — only written when the
-  member has one; an empty `ssn` never clears Fortnox's existing value); a blank member value is sent as
+  member has one; an empty `ssn` never clears Fortnox's existing value) and
+  always `CountryCode` = `SE`. A blank member value is sent as
   Fortnox's `API_BLANK`, so clearing the address in DatoCMS clears it in Fortnox
   too (the register was imported into DatoCMS first, so this only ever follows a
   member who really has no address; clears against an already-empty Fortnox field

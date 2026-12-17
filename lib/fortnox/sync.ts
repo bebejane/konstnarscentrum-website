@@ -81,6 +81,8 @@ export const memberToCustomer = (member: MemberItem): Partial<FortnoxCustomer> =
 		Address1: optionalClearingString(member.address),
 		ZipCode: optionalClearingString(member.postal_code),
 		City: optionalClearingString(member.city),
+		// All members are in Sweden; always send the ISO country code.
+		CountryCode: 'SE',
 		// Fortnox's OrganisationNumber doubles as the personal identity number
 		// for private customers. Only written when the member has one: an empty
 		// ssn must not clear an existing Fortnox value (most legacy customers
